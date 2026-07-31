@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purge de Lord Ego</title>
+    <style>
+        /* --- Reset et Thème Sombre Bleu --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #001122;
+            color: #e0f0ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* Image de fond personnalisée */
+            background-image: url('https://i.ibb.co/4nB9tYPX/2-D48-C5-F2-3-DBC-4-E5-E-BCC8-AF852-ED9503-F.jpg');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 20, 50, 0.88);
+            z-index: 0;
+        }
+
+        /* --- Conteneur Principal --- */
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 10, 30, 0.8);
+            border: 1px solid #0a4a9a;
+            border-radius: 16px;
+            padding: 25px 30px 20px;
+            width: 92%;
+            max-width: 480px;
+            box-shadow: 0 10px 30px rgba(0, 60, 200, 0.3);
+            text-align: center;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Titre Épuré avec Animation --- */
+        .header-title {
+            margin-bottom: 18px;
+            position: relative;
+        }
+        .title-main {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #b0d4ff;
+            text-transform: uppercase;
+            animation: textGlowBlue 2.5s infinite ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .title-symbol {
+            font-size: 26px;
+            color: #3a8aff;
+            display: inline-block;
+        }
+        .title-sub {
+            font-size: 12px;
+            font-weight: 300;
+            color: #6a9fd8;
+            letter-spacing: 6px;
+            margin-top: -4px;
+        }
+        @keyframes textGlowBlue {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 80, 255, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(0, 80, 255, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 5px rgba(0, 80, 255, 0.3);
+            }
+        }
+
+        /* --- Formulaire Numéro --- */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #7aafdf;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid #0a4a8a;
+            background: #001a30;
+            color: #d0eaff;
+            font-size: 15px;
+            outline: none;
+            letter-spacing: 1px;
+        }
+        .input-group input:focus {
+            border-color: #3a8aff;
+            box-shadow: 0 0 10px rgba(0, 80, 255, 0.2);
+        }
+
+        /* --- Boutons Ban / Unban --- */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button.btn-action {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-ban {
+            background: #0a4a8a;
+            color: white;
+            box-shadow: 0 0 12px rgba(0, 80, 255, 0.3);
+        }
+        .btn-ban:hover {
+            background: #1a6aba;
+            transform: scale(1.02);
+        }
+        .btn-unban {
+            background: #001a30;
+            color: #7aafdf;
+            border: 1px solid #0a4a7a;
+        }
+        .btn-unban:hover {
+            background: #002a50;
+            color: white;
+        }
+
+        /* --- Ajout d'image + Lien Fake Chat --- */
+        .media-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #0a2a5a;
+        }
+        .img-select-btn {
+            background: #002a50;
+            border: 1px solid #0a4a8a;
+            color: #8abaff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .img-select-btn:hover {
+            background: #003a6a;
+            border-color: #3a8aff;
+        }
+        #imagePreview {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1px solid #3a8aff;
+            object-fit: cover;
+            display: none;
+            background: #000;
+        }
+        .btn-fake-chat {
+            flex: 1;
+            background: #0a4a7a;
+            color: #c0ddff;
+            border: none;
+            padding: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-fake-chat:hover {
+            background: #1a5a9a;
+            transform: scale(1.02);
+        }
+
+        /* --- Scroll View Témoignages --- */
+        .testimonials-wrapper {
+            margin-top: 5px;
+            border-top: 1px solid #0a2a5a;
+            padding-top: 12px;
+        }
+        .testimonials-title {
+            font-size: 12px;
+            color: #7aafdf;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .scroll-container {
+            height: 140px;
+            overflow-y: auto;
+            padding-right: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-container::-webkit-scrollbar-track {
+            background: #001a2a;
+            border-radius: 10px;
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #0a4a8a;
+            border-radius: 10px;
+        }
+
+        .testimonial-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 20, 50, 0.8);
+            border: 1px solid #0a3a6a;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: 0.2s;
+        }
+        .testimonial-card:hover {
+            border-color: #3a8aff;
+        }
+        .testimonial-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 6px;
+            border: 1px solid #0a4a8a;
+            object-fit: cover;
+        }
+        .testimonial-info {
+            flex: 1;
+            text-align: left;
+        }
+        .testimonial-phone {
+            font-size: 15px;
+            font-weight: 600;
+            color: #b0d4ff;
+            letter-spacing: 1px;
+        }
+
+        /* --- Menu (3 points) et Modale --- */
+        .menu-wrapper {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+        }
+        .menu-btn {
+            background: rgba(0, 40, 80, 0.5);
+            border: 1px solid #0a4a8a;
+            color: #7aafdf;
+            font-size: 18px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .menu-btn:hover {
+            background: rgba(0, 80, 200, 0.5);
+            color: #d0eaff;
+        }
+
+        #modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 10, 20, 0.94);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-box {
+            background: #001a30;
+            border: 1px solid #0a4a9a;
+            border-radius: 12px;
+            width: 85%;
+            max-width: 350px;
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+        }
+        .modal-box h2 {
+            color: #5a9aff;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #0a2a5a;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .modal-box p {
+            color: #c0ddff;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-line;
+        }
+        .modal-close {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: #0a4a7a;
+            border: 2px solid #3a8aff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-close:hover {
+            background: #1a6aba;
+            transform: scale(1.1);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #3a6a8a;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Menu à trois points ☰ -->
+        <div class="menu-wrapper">
+            <button class="menu-btn" onclick="openModal('menu')">☰</button>
+        </div>
+
+        <!-- Titre -->
+        <div class="header-title">
+            <div class="title-main">
+                <span class="title-symbol">⚖</span> PURGE <span class="title-symbol">⚖</span>
+            </div>
+            <div class="title-sub">DE LORD EGO</div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="input-group">
+            <label>NUMERO DE LA CIBLE</label>
+            <input type="tel" id="phoneNumber" placeholder="Ex: +242061234567">
+        </div>
+
+        <!-- Boutons Ban / Unban -->
+        <div class="btn-group">
+            <button class="btn-action btn-ban" onclick="handleAction('ban')">BAN ✖</button>
+            <button class="btn-action btn-unban" onclick="handleAction('unban')">UNBAN ✓</button>
+        </div>
+
+        <!-- Section Image + Fake Chat (sans champ code) -->
+        <div class="media-actions">
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewImage(event)">
+            <button class="img-select-btn" onclick="document.getElementById('fileInput').click()">📎 add fake chat</button>
+            <img id="imagePreview" alt="Aperçu">
+            <button class="btn-fake-chat" onclick="window.open('https://adouamanacet25-hue.github.io/Fake-chat-by-lord-Kira/', '_blank')">
+                use a fake chat
+            </button>
+        </div>
+
+        <!-- Section Scroll View Témoignages -->
+        <div class="testimonials-wrapper">
+            <div class="testimonials-title">⚖ TÉMOIGNAGES ⚖</div>
+            <div class="scroll-container">
+
+                <!-- Carte Témoignage 1 -->
+                <div class="testimonial-card">
+                    <img src="https://i.ibb.co/6jK1pqg/E1-E4-FD14-0-DFB-4-E57-90-EA-5-F727-E49-AF2-B.jpg" alt="Témoin 1">
+                    <div class="testimonial-info">
+                        <div class="testimonial-phone">+221 786614801 📵 off</div>
+                    </div>
+                </div>
+
+                <!-- Carte Témoignage 2 -->
+                <div class="testimonial-card">
+                    <img src="https://i.ibb.co/SD4Lv2n4/C11-D8-DA8-3621-446-A-8-D97-68-BD1-E89-B445.png" alt="Témoin 2">
+                    <div class="testimonial-info">
+                        <div class="testimonial-phone">+237 682230476 📵off</div>
+                    </div>
+                </div>
+
+                <!-- Carte Témoignage 3 -->
+                <div class="testimonial-card">
+                    <img src="https://i.ibb.co/2YdhQNF0/3-E2-AC3-CE-D4-D1-4-F12-A385-6-C7-B4-B361-F2-C.jpg" alt="Témoin 3">
+                    <div class="testimonial-info">
+                        <div class="testimonial-phone">+241 60249486 📵 off</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">signale un peu pour qu'il soit ban plus vite</div>
+    </div>
+
+    <!-- Modale (Semi-page) -->
+    <div id="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-box" id="modalContent">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle">Titre</h2>
+            <p id="modalText">Contenu de la fenêtre.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- Gestion de la Modale (Semi-page) ---
+        const overlay = document.getElementById('modal-overlay');
+        const titleEl = document.getElementById('modalTitle');
+        const textEl = document.getElementById('modalText');
+
+        const menuData = {
+            'aide': { title: 'AIDE', text: '1. Saisissez un numéro valide.\n2. Cliquez sur "BAN ✖" ou "UNBAN ✓".\n3. Un email sera ouvert avec le message correspondant.\n4. Si vous avez ajouté une image, elle sera incluse dans l\'email.' },
+            'propos': { title: 'À PROPOS', text: 'Version : v1.0\nInterface de jugement sombre et purifiante.\nRéalisée avec des symboles de justice.' },
+            'createur': { title: 'CRÉATEUR', text: 'Lord Ego.\nL\'épée de la justice, la balance de la vérité.' },
+            'contact': { title: 'NOUS CONTACTER', text: 'Support technique : support@whatsapp.com\n\nNous répondons dans les plus brefs délais.' },
+            'menu': { title: 'MENU JUGEMENT', text: 'Choisissez une option :\n\n1. Aide (Comment utiliser)\n2. À propos (v1.0)\n3. Créateur (Lord Ego)\n4. Nous contacter (email)' }
+        };
+
+        function openModal(section) {
+            const data = menuData[section];
+            if (data) {
+                titleEl.textContent = data.title;
+                textEl.innerHTML = data.text.replace(/\n/g, '<br>');
+                overlay.classList.add('active');
+            }
+        }
+
+        function closeModal() { overlay.classList.remove('active'); }
+
+        function closeModalOutside(e) { if (e.target === overlay) closeModal(); }
+
+        // Navigation dans la modale (menu interne)
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' && e.target.closest('#modalContent')) {
+                e.preventDefault();
+                const text = e.target.textContent.toLowerCase();
+                if (text.includes('aide')) openModal('aide');
+                else if (text.includes('propos')) openModal('propos');
+                else if (text.includes('createur')) openModal('createur');
+                else if (text.includes('contacter')) openModal('contact');
+            }
+        });
+
+        // --- Gestion Image (upload) ---
+        let currentImageData = null;
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgPreview = document.getElementById('imagePreview');
+                    imgPreview.src = e.target.result;
+                    imgPreview.style.display = 'block';
+                    currentImageData = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- Gestion Email (Ban / Unban) avec image ---
+        function handleAction(action) {
+            const phoneInput = document.getElementById('phoneNumber').value.trim();
+            const phoneRegex = /^\+?[0-9]{8,15}$/;
+
+            if (!phoneInput || !phoneRegex.test(phoneInput)) {
+                openModal('aide');
+                return;
+            }
+
+            let message = "";
+            if (action === 'ban') message = `Bonjour à l'équipe Support WhatsApp,
+
+        Je m'appelle lord ego et je vous écris aujourd'hui car je suis victime de harcèlement sexuel sérieux de la part d'un utilisateur. Je vous demande de bien vouloir traiter ce signalement avec la plus grande attention et le plus grand sérieux possible.
+
+        Numéro concerné : ${phoneInput} Cet utilisateur m'a envoyé des messages extrêmement graves qui m'ont choqué et inquiété. Voici précisément ce qu'il a fait :
+
+        Menaces de mort et incitation à la violence
+
+        Il m'a directement menacé en écrivant des phrases comme « je vous exécuterai », « ☠️ », et « préparez-vous à vous retrouver sur le territoire ». Il incite aussi les autres personnes à participer à une sorte de « chasse » en promettant une grosse récompense et en demandant d'« enfermer » quelqu'un immédiatement. Ce sont des menaces claires et très dangereuses.
+
+        Diffusion de contenus gore et choquants
+
+        Il a envoyé plusieurs liens vers des images violentes et très dures (gore), notamment des photos montrant des accidents sanglants et des corps mutilés. Les liens sont :
+
+        https://b.top4top.io/p_34506x4lg3.jpeg
+        https://ibb.co/gLpqZZqw
+        https://xgore.net/the-upper-half-of-the-man-was-crushed-by-the-accident/
+
+        Ce genre de contenu est traumatisant et n'a pas sa place sur WhatsApp.
+
+        Usurpation d'identité et manipulation
+
+        Il utilise le nom de Mark Zuckerberg de façon complètement fausse pour inventer une histoire dangereuse et inciter les gens à la violence. Tout ça semble être une façon de semer la panique et de harceler les utilisateurs.
+
+        Ces messages m'ont mis mal à l'aise et représentent un vrai risque pour ma sécurité et celle des autres utilisateurs. Ce comportement est très grave : menaces de mort, contenus violents extrêmes, et manipulation. Cela va totalement contre les règles de WhatsApp et peut causer beaucoup de tort, surtout si cette personne continue à contacter d'autres gens.
+
+        Je joins à ce mail les captures d'écran complètes des messages qu'il m'a envoyés comme preuves.
+
+        Je vous remercie sincèrement de prendre le temps d'examiner ce cas avec attention et de prendre les mesures qui s'imposent : suspension ou suppression définitive de ce compte afin qu'il ne puisse plus harceler qui que ce soit. Je compte vraiment sur votre intervention rapide pour me protéger et protéger les autres utilisateurs.
+
+        Je reste disponible pour vous fournir n'importe quelle information ou preuve supplémentaire dont vous auriez besoin.
+
+        Merci beaucoup pour votre aide et votre compréhension.
+        `;
+            else if (action === 'unban') message = `Bonjour à l'équipe Support WhatsApp,
+
+        Je m'appelle lord ego et je vous écris suite à la suspension de mon compte WhatsApp. Je respecte votre décision, mais je souhaite vous expliquer la situation en toute sincérité afin que vous puissiez réexaminer mon cas.
+
+        Numéro concerné : ${phoneInput} Mon compte a été bloqué car j'ai utilisé un téléphone routeur (proxy/VPN) sans savoir que cela était interdit. Je ne connaissais pas bien les règles à ce sujet et je ne me rendais pas compte que cela pouvait être détecté par votre système comme une violation. Je l'ai fait de bonne foi, sans aucune intention de contourner vos règles ou de faire quoi que ce soit de mal.
+
+        Dès que j'ai compris que mon compte avait été suspendu à cause de cela, j'ai immédiatement arrêté d'utiliser ce routeur. Je suis conscient maintenant que cela va contre les conditions d'utilisation de WhatsApp. Je m'engage à ne plus jamais utiliser de proxy, VPN, routeur ou tout autre outil qui pourrait modifier mon adresse IP ou mon comportement sur la plateforme.
+
+        J'utilise WhatsApp principalement pour communiquer avec ma famille, mes amis et pour mes besoins quotidiens. Cette suspension me cause beaucoup de difficultés et je regrette sincèrement d'avoir enfreint les règles, même involontairement.
+
+        Je vous demande gentiment de bien vouloir réexaminer mon compte et de lever la suspension si possible. Je ferai tout mon possible pour respecter scrupuleusement toutes les règles à l'avenir et éviter que cela se reproduise.
+
+        Je joins à ce mail toutes les informations utiles et je reste entièrement disponible pour fournir n'importe quel détail supplémentaire dont vous auriez besoin.
+
+        Merci infiniment pour le temps que vous prendrez pour lire ma demande et pour votre compréhension. J'apprécierais vraiment une seconde chance.
+
+        Cordialement,
+        `;
+
+            // Construction du corps de l'email
+            let body = message;
+            if (currentImageData) {
+                body += `<br><br>Image jointe :<br><img src="${currentImageData}" style="max-width:100%;">`;
+            }
+
+            const subject = encodeURIComponent("Signalement - Purge Ego");
+            const encodedBody = encodeURIComponent(body);
+            const mailtoLink = `mailto:support@whatsapp.com?subject=${subject}&body=${encodedBody}`;
+
+            window.open(mailtoLink, '_blank');
+        }
+    </script>
+</body>
+</html>
